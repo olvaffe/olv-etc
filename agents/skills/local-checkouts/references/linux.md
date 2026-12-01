@@ -1,20 +1,9 @@
----
-name: local-checkout-linux
-description: >-
-  Navigates the local upstream Linux kernel checkout at ~/projects/linux with a focus on
-  drivers/gpu/drm (panthor >>> msm > xe/i915 > amdgpu/mediatek/rockchip) and supporting
-  GPU subsystems (mm/shmem, dma-buf/dma, iommu/io-pgtable, and arm64 DeviceTree/bindings)
-  for modern Arm, Intel (MTL+), and AMD (Zen2+/GFX10+) platforms. Use when working on or referencing
-  upstream Linux kernel code.
----
-
 # Upstream Linux Kernel (`~/projects/linux`)
 
-`~/projects/linux` is the local upstream Linux kernel checkout (expand `~` to the user's home directory when calling `read_file`).
+`~/projects/linux` is the local upstream Linux kernel checkout.
 
-## Workspace & Build Directory Guardrails
+## Build Directory Guardrail
 
-- **Cross-project read-only:** When your active workspace is another repo (Mesa, Android, ChromiumOS), treat `~/projects/linux` strictly as **read-only** unless explicitly asked to modify it. Run `git -C ~/projects/linux status -sb` first to see the active branch or local patch series.
 - **Local `O=<DIR>` Kbuild directories:** Uppercase directories at the repo root (containing `.config` / `defconfig`) are local out-of-tree Kbuild build outputs—**never scan them during source searches**. Always pass explicit pathspecs to `git -C ~/projects/linux grep -n '<pattern>' -- <subpaths>`.
 
 ## 1. Core DRM Infrastructure (`drivers/gpu/drm/` & `include/drm/`)
@@ -73,7 +62,6 @@ Targets Meteor Lake (Xe-LPG / GFX12.70), Lunar Lake (Xe2), and Panther Lake (Xe3
     - **MediaTek**: `mediatek/mt8186*.dts*` (Corsola), `mediatek/mt8196*.dts*` (Rauru)
     - **Rockchip**: `rockchip/rk3568*.dts*` (`rk356x*.dtsi`), `rockchip/rk3588*.dts*` (`rk3588s*.dtsi`)
 
-## Downstream Kernels & Access Tips
+## Downstream Kernels
 
-- **Downstream kernels on this device:** For Android Kleaf (`~/android/android*`) or ChromiumOS (`~/chromiumos/src/third_party/kernel/`) vendor/backport trees, use `local-checkout-android` or `local-checkout-chromeos` instead.
-- **Access troubleshooting:** If reading `~/projects/linux` from another workspace prompts or fails, ask the user to grant `read_file(~/projects/linux)` (with `~` expanded to the literal home path) in `/permissions`.
+- For Android Kleaf (`~/android/android*`) or ChromiumOS (`~/chromiumos/src/third_party/kernel/`) vendor/backport trees, read `android.md` or `chromeos.md` instead (if present).

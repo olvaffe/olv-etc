@@ -1,22 +1,10 @@
----
-name: local-checkout-chromeos
-description: >-
-  Navigates the local ChromiumOS repo checkout at ~/chromiumos with primary focus on
-  Ti50-NT GSC firmware & tools (platform/ti50, gsc-utils, hdctools/servo), Zephyr EC
-  firmware (platform/ec/zephyr & zephyrproject), and AP firmware & verified boot (coreboot,
-  vboot_reference, depthcharge, avb, TF-A) — often paired with Android kernel & userspace
-  (local-checkout-android) or upstream Linux (local-checkout-linux) — plus Portage
-  overlays/ebuilds, ChromeOS graphics/kernel (mesa, minigbm, kernel/v6.6), and chromite.
----
-
 # ChromiumOS & Device Firmware Checkout (`~/chromiumos`)
 
-`~/chromiumos` is a full ChromiumOS `repo` checkout whose **AP, EC, and GSC firmwares are often paired with the Android kernel & userspace (`~/android/android*`, `~/android/main`) or the upstream Linux kernel (`~/projects/linux`)** in addition to ChromeOS (expand `~` to the user's home directory when calling `read_file`).
+`~/chromiumos` is a full ChromiumOS `repo` checkout whose **AP, EC, and GSC firmwares are often paired with the Android kernel & userspace (`~/android/android*`, `~/android/main`) or the upstream Linux kernel (`~/projects/linux`)** in addition to ChromeOS.
 
 ## Workspace & Search Guardrails
 
-- **Cross-project read-only:** When launched from another workspace, treat `~/chromiumos` strictly as **read-only** unless explicitly asked to edit it.
-- **Often paired with Android or upstream Linux (`local-checkout-android` / `local-checkout-linux`):** Firmware built from `~/chromiumos` (`coreboot`, `depthcharge`, `vboot_reference`, `TF-A`, `platform/ec`, `platform/ti50`) often boots **Android kernel + Android userspace** (`~/android/android*`, `~/android/main`) or **upstream Linux** (`~/projects/linux`) rather than ChromeOS. Check `local-checkout-android` or `local-checkout-linux` when investigating firmware↔kernel handoff, runtime firmware tools/HALs, or board/DT configs unless ChromeOS is clearly targeted.
+- **Often paired with Android or upstream Linux (`android.md` / `linux.md`):** Firmware built from `~/chromiumos` (`coreboot`, `depthcharge`, `vboot_reference`, `TF-A`, `platform/ec`, `platform/ti50`) often boots **Android kernel + Android userspace** (`~/android/android*`, `~/android/main`) or **upstream Linux** (`~/projects/linux`) rather than ChromeOS. Check `android.md` or `linux.md` (if those checkouts are present) when investigating firmware↔kernel handoff, runtime firmware tools/HALs, or board/DT configs unless ChromeOS is clearly targeted.
 - **Subrepo-scoped git commands:** `~/chromiumos` contains hundreds of independent git repos plus `chroot/` and `out/`. **Never** scan `chroot/`, `out/`, or the top-level directory recursively—always run `git -C ~/chromiumos/<subrepo> grep -n '<pattern>'` (or `git log` / `git ls-files`) directly inside the target git subrepo.
 - **Resolving internal subrepos dynamically:** Public subrepos are listed in `~/chromiumos/.repo/manifests/full.xml` and internal subrepos in `~/chromiumos/.repo/manifests/internal_full.xml`. When looking up internal components, query `internal_full.xml` to find the exact subrepo paths and check any repo-local `GEMINI.md` / `AGENTS.md` files inside them. Never copy code or configs from internal/private repos into public upstream repositories.
 
@@ -72,6 +60,5 @@ description: >-
 
 ## 3. ChromeOS Graphics & Kernel Subrepos
 
-- **ChromeOS Kernel (primarily `v6.6`)**: `~/chromiumos/src/third_party/kernel/v6.6/` (with sibling trees `v5.10`, `v5.10-arcvm`, `v5.15`, `v6.1`, `v6.12`). *(When firmware is paired with Android or upstream Linux rather than ChromeOS, use `~/android/android*` in `local-checkout-android` or `~/projects/linux` in `local-checkout-linux`.)*
+- **ChromeOS Kernel (primarily `v6.6`)**: `~/chromiumos/src/third_party/kernel/v6.6/` (with sibling trees `v5.10`, `v5.10-arcvm`, `v5.15`, `v6.1`, `v6.12`). *(When firmware is paired with Android or upstream Linux rather than ChromeOS, use `~/android/android*` in `android.md` or `~/projects/linux` in `linux.md`, if present.)*
 - **Mesa & Buffer Allocation**: `~/chromiumos/src/third_party/mesa/` (plus vendor-pinned branches `mesa-iris`, `mesa-radv`, `mesa-amd`, `mesa-freedreno`, `mesa-arcvm`, `mesa-img`, `mesa-reven`), `~/chromiumos/src/platform/minigbm/`, and `~/chromiumos/src/platform/crosvm/`.
-- **Access troubleshooting:** If reading `~/chromiumos` from another workspace prompts or fails, ask the user to grant `read_file(~/chromiumos)` (with `~` expanded to the literal home path) in `/permissions`.

@@ -1,15 +1,6 @@
----
-name: local-checkout-vulkan
-description: >-
-  Queries the local Khronos Vulkan specification and XML registry at ~/projects/Vulkan-Docs/
-  for Vulkan driver implementation and application development (command/struct semantics,
-  pNext chains, VUIDs, extensions, features, limits, formats, synchronization, and SPIR-V rules).
-  Use whenever checking authoritative Vulkan API behavior, validation rules, or driver requirements.
----
-
 # Vulkan Spec Reference for App & Driver Development (`~/projects/Vulkan-Docs/`)
 
-`~/projects/Vulkan-Docs` is used strictly as a **read-only, unbuilt reference** (expand `~` to the user's home directory when calling `read_file`).
+`~/projects/Vulkan-Docs` is used strictly as a **read-only, unbuilt reference**.
 
 ## Critical Rules for This Unbuilt Checkout
 
@@ -67,4 +58,3 @@ Never `read_file` `xml/vk.xml` (~3.3 MB) linearly; query it with a short Python 
 
 - **Always inspect surrounding `ifdef::...[]` / `ifndef::...[]` guards!** Vulkan state requirements and VUIDs regularly change when extensions or core versions (e.g., `VK_KHR_dynamic_rendering`, `VK_EXT_shader_object`, `VK_KHR_maintenance1`..`8`, `VK_EXT_descriptor_buffer`) are active. `,` inside `ifdef::A,B[]` means **OR** (`A` or `B`); `+` inside `ifdef::A+B[]` means **AND** (`A` and `B`).
 - **Markup shorthand:** `flink:`/`fname:` = command, `slink:`/`sname:` = struct/handle, `elink:`/`ename:` = enum/bit, `pname:` = param/field, `apiext:` = extension, `must:`/`should:`/`may:`/`can:`/`cannot:` = normative keywords.
-- **Access troubleshooting:** If reading `~/projects/Vulkan-Docs` from another workspace prompts or fails, ask the user to grant `read_file(~/projects/Vulkan-Docs)` (with `~` expanded to the literal home path) in `/permissions`.

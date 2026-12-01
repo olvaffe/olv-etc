@@ -1,19 +1,9 @@
----
-name: local-checkout-mesa
-description: >-
-  Navigates the local upstream Mesa 3D checkout at ~/projects/mesa with a focus on
-  Vulkan development (common vk_* runtime, WSI, SPIR-V/NIR, PanVK/Mali, Turnip/Adreno,
-  plus ANV/Intel and RADV/AMD) and occasional Gallium/EGL/OpenGL follow-up.
-  Use when working on or referencing Mesa.
----
-
 # Upstream Mesa 3D (`~/projects/mesa`)
 
-`~/projects/mesa` is the local upstream Mesa checkout (expand `~` to the user's home directory when calling `read_file`).
+`~/projects/mesa` is the local upstream Mesa checkout.
 
-## Workspace, Build & Policy Guardrails
+## Build & Policy Guardrails
 
-- **Cross-project read-only:** When your active workspace is another repo (Android, ChromiumOS, Linux, Vulkan-Docs), treat `~/projects/mesa` strictly as **read-only** unless explicitly asked to edit it. Run `git -C ~/projects/mesa status -sb` first to see the active branch and any local WIP changes.
 - **Upstream AI contribution policy (`~/projects/mesa/AGENTS.md`):**
   - Never open merge requests or post comments on upstream GitLab.
   - Upstream commits require `Generated-by: LLM` or `Assisted-by: LLM` trailers when applicable, and `AGENTS.md` / `docs/drivers/panfrost.rst` restrict AI-generated code edits in `src/panfrost/`, `src/gallium/drivers/panfrost/`, `src/poly/`, `src/intel/compiler/jay/`, `src/nouveau/`, `src/asahi/`, and `src/imagination/` (code analysis, log review, and patch sanity-checking are permitted).
@@ -72,7 +62,6 @@ Many Mesa structs, packers, and opcodes are generated at build time. Read the ge
 - **OpenGL & State Tracker**: `src/mesa/main/` (core GL state/API), `src/mesa/state_tracker/` (`st_*` GL -> Gallium bridge), `src/compiler/glsl/`.
 - **Gallium**: `src/gallium/include/pipe/` (`p_screen.h`, `p_context.h`, `p_state.h`, `p_defines.h`), `src/gallium/auxiliary/`, `src/gallium/frontends/dri/`, and GL drivers (`src/gallium/drivers/{panfrost,freedreno,iris,radeonsi,zink}/`).
 
-## Search & Access Tips
+## Search Tip
 
-- **Fast git search**: Always scope `git -C ~/projects/mesa grep -n '<pattern>' -- src/<subdir>` so searches skip `out/` and `out-*/` and stay focused on the target subsystem.
-- **Access troubleshooting**: If accessing `~/projects/mesa` from another workspace prompts or fails, ask the user to grant `read_file(~/projects/mesa)` (with `~` expanded to the literal home path) in `/permissions`.
+- Always scope `git -C ~/projects/mesa grep -n '<pattern>' -- src/<subdir>` so searches skip `out/` and `out-*/` and stay focused on the target subsystem.
