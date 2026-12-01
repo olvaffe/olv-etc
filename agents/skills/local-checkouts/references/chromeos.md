@@ -7,6 +7,7 @@
 - **Often paired with Android or upstream Linux (`android.md` / `linux.md`):** Firmware built from `~/chromiumos` (`coreboot`, `depthcharge`, `vboot_reference`, `TF-A`, `platform/ec`, `platform/ti50`) often boots **Android kernel + Android userspace** (`~/android/android*`, `~/android/main`) or **upstream Linux** (`~/projects/linux`) rather than ChromeOS. Check `android.md` or `linux.md` (if those checkouts are present) when investigating firmware↔kernel handoff, runtime firmware tools/HALs, or board/DT configs unless ChromeOS is clearly targeted.
 - **Subrepo-scoped git commands:** `~/chromiumos` contains hundreds of independent git repos plus `chroot/` and `out/`. **Never** scan `chroot/`, `out/`, or the top-level directory recursively—always run `git -C ~/chromiumos/<subrepo> grep -n '<pattern>'` (or `git log` / `git ls-files`) directly inside the target git subrepo.
 - **Resolving internal subrepos dynamically:** Public subrepos are listed in `~/chromiumos/.repo/manifests/full.xml` and internal subrepos in `~/chromiumos/.repo/manifests/internal_full.xml`. When looking up internal components, query `internal_full.xml` to find the exact subrepo paths and check any repo-local `GEMINI.md` / `AGENTS.md` files inside them. Never copy code or configs from internal/private repos into public upstream repositories.
+- **Repo-local customizations:** Launching the agent directly inside `~/chromiumos` also loads its top-level `.agents` / `.gemini` config; key subrepos (e.g., `platform/ti50/common`, `platform/ec`, `third_party/coreboot`, `third_party/hdctools`, `platform/crosvm`) ship additional `GEMINI.md`, `AGENTS.md`, or `.agents/` rules/skills.
 
 ## 1. Primary Focus: Firmware, Security & Hardware Debug
 
@@ -28,7 +29,7 @@
   - Shared C EC code & host tools: `{common,driver,power,include,crypto}/` and `util/` (`ectool.cc`).
 
 ### AP (Application Processor) Firmware & Verified Boot
-- **Coreboot (ROM/ramstage, silicon & mainboard init, CBMEM/coreboot tables, `fw_config`, FMAP)**: `~/chromiumos/src/third_party/coreboot/`
+- **Coreboot (ROM/ramstage, silicon & mainboard init, CBMEM/coreboot tables, `fw_config`, FMAP)**: `~/chromiumos/src/third_party/coreboot/` *(check `AGENTS.md` before drafting Gerrit review comments)*
   - **Mainboard & variant layouts (two conventions — grep `<board>` in `src/mainboard/google/**/Kconfig.name` when resolving a variant to `<program>`):**
     - **Variant subdirectories**: `src/mainboard/google/<program>/variants/<board>/` (`overridetree.cb`, GPIO tables, memory/SPD, `fw_config.c`).
     - **Flat program directories**: `src/mainboard/google/<program>/` (derivative `<board>` models configured via `BOARD_GOOGLE_<BOARD>` in `Kconfig` / `Kconfig.name` without a `variants/` subdir).
@@ -51,7 +52,7 @@
 2. `~/chromiumos/src/third_party/eclass-overlay/` — Shared eclasses (`cros-workon.eclass`, `cros-firmware.eclass`, `cros-ec.eclass`, `cros-kernel2.eclass`).
 3. `~/chromiumos/src/third_party/chromiumos-overlay/` — First-party ChromiumOS ebuilds:
    - Firmware/GSC/EC: `sys-boot/{coreboot,depthcharge,chromeos-bootimage,edk2,crdyboot}/`, `chromeos-base/{chromeos-ec,ec-utils,vboot_reference,chromeos-ti50,chromeos-gsc-dev}/`, `dev-util/hdctools/`.
-   - Graphics & Kernel: `media-libs/{mesa,mesa-iris,mesa-radv,mesa-amd,mesa-freedreno,mesa-panfrost,minigbm}/`, `sys-kernel/chromeos-kernel-6_6/` (and `5_10`, `5_15`, `6_1`, `6_12`).
+   - Graphics & Kernel: `media-libs/{mesa,mesa-iris,mesa-radv,mesa-amd,mesa-freedreno,mesa-panfrost,minigbm}/`, `sys-kernel/chromeos-kernel-*/`.
 4. `~/chromiumos/src/overlays/` (`baseboard-*`, `chipset-*`, `overlay-<board>/`) and `~/chromiumos/src/private-overlays/` (`chipset-*-private/`, `overlay-<board>-private/` — `make.conf`, `profiles/base/package.use`, firmware/BSP ebuilds), alongside Boxster hardware configs in `src/program/`, `src/project_public/`, `src/project/`, and partner trees under `src/partner_private/`.
 
 ### Workflow Tools (`chromite` & `depot_tools`)
@@ -60,5 +61,5 @@
 
 ## 3. ChromeOS Graphics & Kernel Subrepos
 
-- **ChromeOS Kernel (primarily `v6.6`)**: `~/chromiumos/src/third_party/kernel/v6.6/` (with sibling trees `v5.10`, `v5.10-arcvm`, `v5.15`, `v6.1`, `v6.12`). *(When firmware is paired with Android or upstream Linux rather than ChromeOS, use `~/android/android*` in `android.md` or `~/projects/linux` in `linux.md`, if present.)*
+- **ChromeOS Kernel**: `~/chromiumos/src/third_party/kernel/v*/`. *(When firmware is paired with Android or upstream Linux rather than ChromeOS, use `~/android/android*` in `android.md` or `~/projects/linux` in `linux.md`, if present.)*
 - **Mesa & Buffer Allocation**: `~/chromiumos/src/third_party/mesa/` (plus vendor-pinned branches `mesa-iris`, `mesa-radv`, `mesa-amd`, `mesa-freedreno`, `mesa-arcvm`, `mesa-img`, `mesa-reven`), `~/chromiumos/src/platform/minigbm/`, and `~/chromiumos/src/platform/crosvm/`.

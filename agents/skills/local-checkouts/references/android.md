@@ -6,7 +6,7 @@
 
 - **Cross-checkout AP/EC/GSC firmware (`~/chromiumos`):** Android Desktop boards build AP (`coreboot`, `depthcharge`, `vboot`, `TF-A`), EC (`zephyr`), and GSC (`ti50`) firmware from `~/chromiumos`—also read `chromeos.md` (if `~/chromiumos` is present) when investigating bootloader/AP/EC/GSC firmware or firmware↔kernel handoff.
 - **Subrepo-scoped git commands:** Both `~/android/main` and `~/android/android*` are large `repo` forests with huge `out/`, `bazel-*`, and `prebuilts/` trees. **Never** scan `out/`, `bazel-*`, or `prebuilts/` during source searches. Always run `git -C <subrepo_path> grep -n '<pattern>'` inside the specific git subrepo.
-- **Repo-local customizations:** Launching Jetski directly inside `~/android/main` also loads its built-in `.agents` / `.gemini` customizations (`build`, `atest`, `aconfig`, `alint`, `xrefs`, etc.).
+- **Repo-local customizations:** Launching the agent directly inside `~/android/main` also loads its built-in `.agents` / `.gemini` customizations (`build`, `atest`, `aconfig`, `alint`, `xrefs`, etc.).
 
 ## 1. Platform Checkout (`~/android/main`)
 

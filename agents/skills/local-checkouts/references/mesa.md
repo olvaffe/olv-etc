@@ -4,9 +4,7 @@
 
 ## Build & Policy Guardrails
 
-- **Upstream AI contribution policy (`~/projects/mesa/AGENTS.md`):**
-  - Never open merge requests or post comments on upstream GitLab.
-  - Upstream commits require `Generated-by: LLM` or `Assisted-by: LLM` trailers when applicable, and `AGENTS.md` / `docs/drivers/panfrost.rst` restrict AI-generated code edits in `src/panfrost/`, `src/gallium/drivers/panfrost/`, `src/poly/`, `src/intel/compiler/jay/`, `src/nouveau/`, `src/asahi/`, and `src/imagination/` (code analysis, log review, and patch sanity-checking are permitted).
+- **Upstream AI contribution policy (`~/projects/mesa/AGENTS.md`):** Never open merge requests or post comments on upstream GitLab; add the required `Generated-by: LLM` / `Assisted-by: LLM` commit trailers; and read `~/projects/mesa/AGENTS.md` before editing for the current list of AI-restricted driver directories (code analysis, log review, and patch sanity-checking are permitted).
 - **Local cross files & build directories:**
   - `*.ini` at the repo root are local Meson cross files.
   - `out/` and `out-*/` are local Meson build directories—**never scan them during source searches**. When you need to check a build's active config or generated sources, inspect `<build-dir>/meson-info/intro-buildoptions.json`, `<build-dir>/compile_commands.json`, or `<build-dir>/src/`.

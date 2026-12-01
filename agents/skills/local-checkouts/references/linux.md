@@ -2,9 +2,10 @@
 
 `~/projects/linux` is the local upstream Linux kernel checkout.
 
-## Build Directory Guardrail
+## Build & Contribution Guardrails
 
 - **Local `O=<DIR>` Kbuild directories:** Uppercase directories at the repo root (containing `.config` / `defconfig`) are local out-of-tree Kbuild build outputs—**never scan them during source searches**. Always pass explicit pathspecs to `git -C ~/projects/linux grep -n '<pattern>' -- <subpaths>`.
+- **Upstream AI contribution policy:** Before contributing patches, follow `~/projects/linux/AGENTS.md` (`README`) and read `Documentation/process/coding-assistants.rst` (licensing, attribution, and DCO requirements).
 
 ## 1. Core DRM Infrastructure (`drivers/gpu/drm/` & `include/drm/`)
 
