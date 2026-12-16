@@ -234,13 +234,13 @@ case "$host" in
 			pkgs="$pkgs $soc_intel $mach_xps"
 		fi
 		;;
-	"rex"|"skyrim")
+	"lapis"|"skyrim")
 		pkgs="$pkgs $cli_std $gui_base"
 		pkgs="$pkgs $dev_base $dev_mesa"
 		pkgs="$pkgs $kernel_min"
 		pkgs="$pkgs $net_rt $misc_x86 $misc_cros"
 
-		if [ "$host" = "rex" ]; then
+		if [ "$host" = "lapis" ]; then
 			pkgs="$pkgs $soc_intel"
 		elif [ "$host" = "skyrim" ]; then
 			pkgs="$pkgs $soc_amd"
